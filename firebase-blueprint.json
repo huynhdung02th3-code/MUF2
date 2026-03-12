@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and balance information",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "avatar": { "type": "string" },
+        "balance": { "type": "number" },
+        "vip": { "type": "string" },
+        "isVirtual": { "type": "boolean" },
+        "isBetBlocked": { "type": "boolean" },
+        "withdrawBlockStatus": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "bankName": { "type": "string" },
+        "bankAccount": { "type": "string" },
+        "bankOwner": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["username", "balance", "role"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat messages",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "userId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatar": { "type": "string" },
+        "content": { "type": "string" },
+        "addtime": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "isService": { "type": "boolean" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["userId", "content", "timestamp"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Trading orders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "room": { "type": "string" },
+        "expect": { "type": "string" },
+        "betCode": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "win", "loss"] },
+        "result": { "type": "string" },
+        "time": { "type": "string" }
+      },
+      "required": ["userId", "room", "expect", "betCode", "amount", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Deposit and withdrawal requests",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "type": { "type": "string", "enum": ["deposit", "withdraw"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "time": { "type": "string" },
+        "bankName": { "type": "string" },
+        "bankAccount": { "type": "string" },
+        "bankOwner": { "type": "string" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["userId", "type", "amount", "status"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Platform settings",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "object" },
+        "vip1": { "type": "object" },
+        "vip2": { "type": "object" }
+      }
+    },
+    "LotteryState": {
+      "title": "Lottery State",
+      "description": "Current state of the lottery rooms",
+      "type": "object",
+      "properties": {
+        "timeLeft": { "type": "number" },
+        "currentExpect": { "type": "string" },
+        "futureResults": { "type": "array", "items": { "type": "string" } },
+        "lastResult": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User documents"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Trading orders"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Transactions"
+    },
+    "/settings/platform": {
+      "schema": "Settings",
+      "description": "Global platform settings"
+    },
+    "/lottery/{roomId}": {
+      "schema": "LotteryState",
+      "description": "Real-time lottery state"
+    }
+  }
+}
